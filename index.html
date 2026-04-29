@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Salão do Rafinha</title>
+    <style>
+        :root { --amarelo: #ffcc00; --preto: #000; --cinza: #1a1a1a; }
+        body { background: var(--preto); color: #fff; font-family: sans-serif; margin: 0; padding: 20px; }
+        .container { max-width: 500px; margin: auto; background: var(--cinza); border: 2px solid var(--amarelo); border-radius: 15px; overflow: hidden; }
+        
+        /* Abas de Navegação */
+        .tabs { display: flex; background: #333; }
+        .tab-btn { flex: 1; padding: 15px; border: none; background: none; color: #fff; cursor: pointer; font-weight: bold; }
+        .tab-btn.active { background: var(--amarelo); color: var(--preto); }
+
+        /* Seções */
+        .section { display: none; padding: 20px; }
+        .section.active { display: block; }
+
+        /* Formulários e Inputs */
+        input, select { width: 100%; padding: 12px; margin: 10px 0; border-radius: 5px; border: 1px solid #444; background: #222; color: #fff; box-sizing: border-box; }
+        .btn-acao { width: 100%; padding: 12px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; text-transform: uppercase; }
+        .btn-login { background: var(--amarelo); color: var(--preto); }
+        .btn-zap { background: #25d366; color: white; text-decoration: none; display: inline-block; padding: 5px 10px; border-radius: 5px; font-size: 12px; }
+
+        /* Tabela */
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th { background: var(--amarelo); color: #000; padding: 10px; font-size: 14px; }
+        td { padding: 10px; border-bottom: 1px solid #333; text-align: center; font-size: 13px; }
+        .valor { color: var(--amarelo); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('agenda')">AGENDA</button>
+        <button class="tab-btn" onclick="openTab('login')">LOGIN</button>
+    </div>
+
+    <!-- SEÇÃO AGENDA (USUÁRIO/CLIENTE) -->
+    <div id="agenda" class="section active">
+        <h2 style="text-align:center; color:var(--amarelo)">✂️ SALÃO DO RAFINHA</h2>
+        <p style="text-align:center; font-size: 12px;">Reserve seu horário abaixo:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Hora</th>
+                    <th>Status</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody id="agenda-lista">
+                <!-- Horários gerados via JS -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- SEÇÃO LOGIN -->
+    <div id="login" class="section">
+        <h2 style="text-align:center; color:var(--amarelo)">LOGIN</h2>
+        <form onsubmit="event.preventDefault(); alert('Login realizado (Simulação)!')">
+            <input type="email" placeholder="E-mail ou Usuário" required>
+            <input type="password" placeholder="Senha" required>
+            <select>
+                <option value="user">Cliente</option>
+                <option value="admin">Administrador (Rafinha)</option>
+            </select>
+            <button class="btn-acao btn-login">Entrar</button>
+        </form>
+        <p style="text-align:center; font-size: 12px; margin-top: 15px;">Esqueceu a senha? <span style="color:var(--amarelo)">Clique aqui</span></p>
+    </div>
+</div>
+
+<script>
+    function openTab(tabName) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabName).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    const horarios = ["10:00", "10:40", "11:20", "12:00", "12:40", "13:20", "14:00", "14:40", "15:20", "16:00", "16:40", "17:20", "18:00", "18:40"];
+    const lista = document.getElementById('agenda-lista');
+
+    horarios.forEach(h => {
+        lista.innerHTML += `
+            <tr>
+                <td style="color:var(--amarelo); font-weight:bold">${h}</td>
+                <td>Disponível</td>
+                <td>
+                    <a href="https://wa.me{5513997244294}" 
+                       target="_blank" class="btn-zap">Agendar</a>
+                </td>
+            </tr>
+        `;
+    });
+</script>
+
+</body>
+</html>
